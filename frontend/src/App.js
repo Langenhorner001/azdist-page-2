@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "sonner";
 import { ThemeProvider } from "./context/ThemeContext";
 import { LanguageProvider } from "./context/LanguageContext";
+import { CartProvider } from "./context/CartContext";
 import Analytics from "./components/Analytics";
 import SEOHead from "./components/SEOHead";
 import Home from "./pages/Home";
@@ -20,16 +22,24 @@ function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <Analytics />
-        <SEOHead />
-        <div className="App">
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/admin" element={<AdminRoute />} />
-            </Routes>
-          </BrowserRouter>
-        </div>
+        <CartProvider>
+          <Analytics />
+          <SEOHead />
+          <Toaster
+            position="top-center"
+            richColors
+            closeButton
+            toastOptions={{ className: "font-display" }}
+          />
+          <div className="App">
+            <BrowserRouter>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/admin" element={<AdminRoute />} />
+              </Routes>
+            </BrowserRouter>
+          </div>
+        </CartProvider>
       </LanguageProvider>
     </ThemeProvider>
   );

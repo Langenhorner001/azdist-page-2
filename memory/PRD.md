@@ -123,3 +123,31 @@ Clone the GitHub repo `https://github.com/Langenhorner001/azdist-page` and rebui
 
 ## Status
 ✅ Fully functional, deploy-ready. No blocking issues. 0 console errors.
+
+---
+
+## Phase 4 — Storefront Enhancements (Completed 2026-02-07)
+**Status:** ✅ Done & verified via screenshot tool.
+
+### What was built
+- **Cart system** (`context/CartContext.jsx`): localStorage-persisted, qty steppers, count badge in Header, route-stable across renders.
+- **Cart Drawer** (`components/v2/CartDrawer.jsx`): slide-in panel with items, qty +/- controls, remove, subtotal, "Buy Now on WhatsApp" checkout.
+- **WhatsApp checkout payload**: multi-line message with product name × qty — Rs lineTotal, total, and confirmation request. Opens via `window.open` on `wa.me/923184214075`.
+- **Sort + filter UI** (`components/v2/ProductSection.jsx`): Featured / Price ↑↓ / Best-Selling / Top-Rated / Newest. Persisted in localStorage. Search input + category chips.
+- **Deterministic synthetic metadata** (`lib/productMeta.js`): djb2-xor hash → rating (4.20–4.99), reviews (35–504), salesCount, isBestseller, isTrending, fakeOriginal price, discountPct. **PLACEHOLDER**: same product id → same numbers, no flicker on re-render.
+- **Recent purchase social-proof toast** (`components/v2/RecentPurchaseToast.jsx`): cycles random Pakistani name + city + product, dismissible via session flag.
+- **Price helpers** (`lib/price.js`): `parsePrice`, `formatPrice` (Rs xx,xxx PK locale).
+
+### Verified screenshots (1920×800)
+1. `/tmp/01_desktop_products_with_sort.png` — products grid w/ ratings, badges, discount stamps, sort dropdown.
+2. `/tmp/02_cart_drawer_with_items.png` — drawer w/ 3 items, subtotal Rs 10,497, WhatsApp CTA.
+3. `/tmp/03_mobile_cart_drawer.png` — mobile-viewport cart.
+4. WhatsApp URL captured at runtime: `https://wa.me/923184214075?text=...` with full multi-line order payload (verified end-to-end).
+
+## Pending / Backlog (P1–P2)
+- **P1 (blocked on user)**: GitHub push to `Langenhorner001/azdist-page`. Local commits ready — needs PAT or SSH key.
+- **P1**: Stop & remove `[program:mobile]` from supervisord.conf (Expo scaffold removed during Phase 1; supervisor still tries to start it). Currently FATAL/idle, no resource impact.
+- **P1**: Replace placeholder testimonials in `components/v2/Testimonials.jsx` with real customer quotes.
+- **P2**: Add `original_price` field to backend `Product` model + admin form so discount % is real, not synthetic.
+- **P2**: Delete unused legacy v1 components (`HeroSection.jsx`, `Navbar.jsx`, `ProductCatalog.jsx`, etc.) once stable.
+- **P2**: Replace synthetic ratings/reviews/sales with real telemetry once analytics/order data available.

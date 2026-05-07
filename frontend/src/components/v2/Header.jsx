@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, MessageCircle, Sun, Moon, Monitor } from "lucide-react";
+import { Menu, X, MessageCircle, Sun, Moon, Monitor, ShoppingBag } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
+import { useCart } from "../../context/CartContext";
 import { NAV_LINKS, BRAND, waUrl } from "./constants";
 
 const HEADER_WA = waUrl(
@@ -11,6 +12,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { mode, toggleTheme } = useTheme();
+  const { count, openCart } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -19,8 +21,26 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const ThemeIcon =
-    mode === "auto" ? Monitor : mode === "dark" ? Sun : Moon;
+  const ThemeIcon = mode === "auto" ? Monitor : mode === "dark" ? Sun : Moon;
+
+  const CartButton = ({ className = "", testid }) => (
+    <button
+      onClick={openCart}
+      className={`relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-200 hover:border-stone-400 dark:hover:border-stone-600 hover:text-stone-900 dark:hover:text-white transition-colors ${className}`}
+      aria-label={`Open cart (${count} items)`}
+      data-testid={testid}
+    >
+      <ShoppingBag size={16} />
+      {count > 0 && (
+        <span
+          className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-extrabold shadow ring-2 ring-white dark:ring-stone-950"
+          data-testid="header-cart-count"
+        >
+          {count > 99 ? "99+" : count}
+        </span>
+      )}
+    </button>
+  );
 
   return (
     <>
@@ -34,7 +54,6 @@ const Header = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 md:h-16">
-            {/* Logo */}
             <a
               href="#home"
               className="flex items-center gap-2 group shrink-0"
@@ -51,7 +70,6 @@ const Header = () => {
               </span>
             </a>
 
-            {/* Desktop nav */}
             <nav
               className="hidden lg:flex items-center gap-8"
               aria-label="Primary"
@@ -69,7 +87,6 @@ const Header = () => {
               ))}
             </nav>
 
-            {/* Right cluster */}
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleTheme}
@@ -85,12 +102,14 @@ const Header = () => {
                 href={HEADER_WA}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 pl-3 pr-4 py-2 rounded-full bg-[#25D366] text-white text-[13px] font-semibold hover:bg-[#1fb359] transition-all shadow-sm hover:shadow-md hover:-translate-y-px"
+                className="hidden md:inline-flex items-center gap-1.5 pl-3 pr-4 py-2 rounded-full bg-[#25D366] text-white text-[13px] font-semibold hover:bg-[#1fb359] transition-all shadow-sm hover:shadow-md hover:-translate-y-px"
                 data-testid="header-whatsapp-btn"
               >
                 <MessageCircle size={15} />
                 WhatsApp
               </a>
+
+              <CartButton testid="header-cart-btn" />
 
               <button
                 onClick={() => setOpen(true)}
@@ -142,6 +161,22 @@ const Header = () => {
               ))}
             </nav>
             <div className="p-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  openCart();
+                }}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 text-sm font-medium relative"
+                data-testid="mobile-drawer-cart"
+              >
+                <ShoppingBag size={15} />
+                View cart
+                {count > 0 && (
+                  <span className="ml-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold">
+                    {count}
+                  </span>
+                )}
+              </button>
               <button
                 onClick={toggleTheme}
                 className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 text-sm font-medium"

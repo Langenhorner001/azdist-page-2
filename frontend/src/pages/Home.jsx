@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import TopPromoBar from "../components/v2/TopPromoBar";
 import Header from "../components/v2/Header";
 import Hero from "../components/v2/Hero";
@@ -10,23 +10,30 @@ import StatsStrip from "../components/v2/StatsStrip";
 import FinalCTA from "../components/v2/FinalCTA";
 import Footer from "../components/v2/Footer";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
+import CartDrawer from "../components/v2/CartDrawer";
+import RecentPurchaseToast from "../components/v2/RecentPurchaseToast";
 
-const Home = () => (
-  <div className="min-h-screen bg-white dark:bg-stone-950 antialiased" data-testid="home-page">
-    <TopPromoBar />
-    <Header />
-    <main>
-      <Hero />
-      <TrustBadges />
-      <ProductSection />
-      <WhyAZ />
-      <Testimonials />
-      <StatsStrip />
-      <FinalCTA />
-    </main>
-    <Footer />
-    <FloatingWhatsApp />
-  </div>
-);
+const Home = () => {
+  const [productList, setProductList] = useState([]);
+  return (
+    <div className="min-h-screen bg-white dark:bg-stone-950 antialiased" data-testid="home-page">
+      <TopPromoBar />
+      <Header />
+      <main>
+        <Hero />
+        <TrustBadges />
+        <ProductSection onProductsLoaded={setProductList} />
+        <WhyAZ />
+        <Testimonials />
+        <StatsStrip />
+        <FinalCTA />
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
+      <CartDrawer />
+      <RecentPurchaseToast products={productList} />
+    </div>
+  );
+};
 
 export default Home;
