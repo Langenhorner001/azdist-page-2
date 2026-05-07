@@ -12,6 +12,8 @@ module.exports = {
                 inter: ['Inter', 'sans-serif'],
                 montserrat: ['Montserrat', 'sans-serif'],
                 urdu: ["'Noto Nastaliq Urdu'", 'serif'],
+                display: ["'Plus Jakarta Sans'", "'Poppins'", 'system-ui', 'sans-serif'],
+                sans: ["'Plus Jakarta Sans'", "'Inter'", 'system-ui', 'sans-serif'],
             },
             colors: {
                 gold: '#D4AF37',
